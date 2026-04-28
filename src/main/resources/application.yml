@@ -1,0 +1,75 @@
+spring:
+  application:
+    name: springfly-concierge
+  ai:
+    model:
+      embedding: transformers
+    mcp:
+      server:
+        enabled: false
+      client:
+        enabled: true
+        type: sync
+        initialized: false
+        toolcallback:
+          enabled: false
+        sse:
+          connections:
+            travelbridge:
+              url: http://localhost:8090
+              sse-endpoint: /mcp/sse
+    openai:
+      api-key: ${DEEPSEEK_API_KEY}
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+          temperature: 0.7
+      embedding:
+        # DeepSeek does not expose an embeddings API for Spring AI.
+        enabled: false
+  datasource:
+    url: jdbc:mysql://localhost:3306/travel_bridge?createDatabaseIfNotExist=true
+    username: root
+    password: "${MYSQL_PASSWORD:}"
+    hikari:
+      initialization-fail-timeout: 0
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        boot:
+          allow_jdbc_metadata_access: false
+    show-sql: false
+
+travel:
+  session:
+    max-history-rounds: 10
+  vector-store:
+    persist-path: ./data/vector-store.json
+  knowledge:
+    auto-load-path: classpath:knowledge/
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level [intent=%X{intent:-N/A}] %logger{36} - %msg%n"
+  level:
+    com.loiane: INFO
+    org.springframework.ai: ERROR
+    org.springframework.jdbc.core: WARN
+    org.springframework.ai.mcp: DEBUG
+    io.modelcontextprotocol: DEBUG
+
+management:
+  health:
+    db:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always

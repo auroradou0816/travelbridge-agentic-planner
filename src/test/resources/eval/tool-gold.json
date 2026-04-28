@@ -1,0 +1,12 @@
+[
+  {"id": 1, "input": "明天北京天气怎么样", "expected_tool": "getWeather"},
+  {"id": 2, "input": "weather in Tokyo right now", "expected_tool": "getWeather"},
+  {"id": 3, "input": "上海现在风大吗", "expected_tool": "getWeather"},
+  {"id": 4, "input": "CA981 延误了吗", "expected_tool": "checkDelay"},
+  {"id": 5, "input": "Check delay for MU5100", "expected_tool": "checkDelay"},
+  {"id": 6, "input": "推荐京都三天行程", "expected_tool": "recommendTrip"},
+  {"id": 7, "input": "Plan a 2 day trip to Tokyo", "expected_tool": "recommendTrip"},
+  {"id": 8, "input": "帮我安排大阪 4 天怎么玩", "expected_tool": "recommendTrip"},
+  {"id": 9, "input": "查一下订单 1000 John Smith", "expected_tool": "getBookingDetails"},
+  {"id": 10, "input": "find booking 1001 Emily Johnson", "expected_tool": "getBookingDetails"}
+]

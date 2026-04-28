@@ -1,0 +1,54 @@
+HELP.md
+PROJECT_STUDY_MANUAL.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+*.log
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea/
+.vscode/
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### Environment Variables ###
+.env
+application-local.yml
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+### Local Data ###
+data/
+src/main/resources/onnx/all-MiniLM-L6-v2/model.onnx
+
+### OS Specific ###
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

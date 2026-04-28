@@ -1,0 +1,12 @@
+[
+  {"id": 1, "query": "How long does refund take", "expected_keywords": ["7 to 14 business days", "original payment method"], "expected_doc": "refund-policy"},
+  {"id": 2, "query": "经济舱退票可以退款吗", "expected_keywords": ["经济舱", "不再支持自愿现金退款"], "expected_doc": "refund-policy"},
+  {"id": 3, "query": "Springfly cancels my flight, can I get money back?", "expected_keywords": ["involuntary refund", "cancels a flight"], "expected_doc": "refund-policy"},
+  {"id": 4, "query": "经济舱改签费多少", "expected_keywords": ["经济舱", "100 美元"], "expected_doc": "change-policy"},
+  {"id": 5, "query": "Business class change fee", "expected_keywords": ["Business Class", "$50"], "expected_doc": "change-policy"},
+  {"id": 6, "query": "Can I transfer my ticket to another passenger?", "expected_keywords": ["name change", "not permitted"], "expected_doc": "change-policy"},
+  {"id": 7, "query": "改签必须提前多久完成", "expected_keywords": ["至少 2 小时", "计划起飞前"], "expected_doc": "change-policy"},
+  {"id": 8, "query": "随身行李可以带几件", "expected_keywords": ["1 件个人物品", "1 件登机箱"], "expected_doc": "baggage-policy"},
+  {"id": 9, "query": "How many checked bags in business class?", "expected_keywords": ["Business Class", "2 checked bags"], "expected_doc": "baggage-policy"},
+  {"id": 10, "query": "What should I do if my checked bag is lost?", "expected_keywords": ["lost", "Springfly baggage services"], "expected_doc": "baggage-policy"}
+]

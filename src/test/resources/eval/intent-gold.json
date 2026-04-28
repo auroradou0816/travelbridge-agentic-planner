@@ -1,0 +1,22 @@
+[
+  {"id": 1, "input": "你好", "expected": "CHAT"},
+  {"id": 2, "input": "thanks", "expected": "CHAT"},
+  {"id": 3, "input": "再见", "expected": "CHAT"},
+  {"id": 4, "input": "have a nice day", "expected": "CHAT"},
+  {"id": 5, "input": "经济舱改签要多少钱", "expected": "POLICY"},
+  {"id": 6, "input": "What is the refund policy", "expected": "POLICY"},
+  {"id": 7, "input": "行李超重怎么办", "expected": "POLICY"},
+  {"id": 8, "input": "How long does refund take", "expected": "POLICY"},
+  {"id": 9, "input": "明天北京天气", "expected": "TOOL"},
+  {"id": 10, "input": "CA981 延误了吗", "expected": "TOOL"},
+  {"id": 11, "input": "推荐京都三天行程", "expected": "TOOL"},
+  {"id": 12, "input": "weather in Tokyo", "expected": "TOOL"},
+  {"id": 13, "input": "查一下订单 1000 John Smith", "expected": "BOOKING"},
+  {"id": 14, "input": "I want to cancel booking 1000 John Smith", "expected": "BOOKING"},
+  {"id": 15, "input": "改签订单 1000 John Smith 到下周五", "expected": "BOOKING"},
+  {"id": 16, "input": "find my booking 1001 Emily Johnson", "expected": "BOOKING"},
+  {"id": 17, "input": "查订单 1000 John Smith 顺便告诉我改签政策", "expected": "HYBRID"},
+  {"id": 18, "input": "明天北京天气，并告诉我延误政策", "expected": "HYBRID"},
+  {"id": 19, "input": "I want to cancel booking 1000 John Smith and understand refund rules", "expected": "HYBRID"},
+  {"id": 20, "input": "推荐东京三天行程，再说一下行李限制", "expected": "HYBRID"}
+]

@@ -1,0 +1,41 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: travelbridge-mcp-server
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+      - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+      - org.springframework.boot.actuate.autoconfigure.security.servlet.ManagementWebSecurityAutoConfiguration
+      - org.springframework.ai.mcp.server.autoconfigure.McpWebFluxServerAutoConfiguration
+  datasource:
+    url: jdbc:mysql://localhost:3306/travel_bridge?createDatabaseIfNotExist=true
+    username: root
+    password: "${MYSQL_PASSWORD:}"
+  jpa:
+    hibernate:
+      ddl-auto: update
+  ai:
+    model:
+      chat: none
+      embedding: none
+    openai:
+      api-key: dummy-mcp-server-not-used
+    mcp:
+      server:
+        enabled: true
+        name: travelbridge-mcp-server
+        version: "1.0"
+        base-url: http://localhost:8090
+        sse-endpoint: /mcp/sse
+        sse-message-endpoint: /mcp/message
+      client:
+        enabled: false
+
+logging:
+  level:
+    com.loiane: INFO
+    org.springframework.ai.mcp: INFO
+    io.modelcontextprotocol: INFO
