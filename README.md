@@ -54,7 +54,7 @@ flowchart TD
 
 ## Key Components
 
-### 🔌 Real MCP Server (independent process)
+### Real MCP Server (independent process)
 
 - `send_itinerary_summary` is exposed through JSON-RPC 2.0 over SSE.
 - The MCP server runs as an independent process on port `8090`; the main app on port `8080` consumes it through Spring AI's MCP client.
@@ -65,20 +65,20 @@ curl -N http://localhost:8090/mcp/sse
 # Expected: an SSE event stream with the MCP session endpoint.
 ```
 
-### 🤖 Autonomous ReAct Agent
+### Autonomous ReAct Agent
 
 - `POST /api/agent/plan-and-book` accepts a high-level travel goal.
 - The LLM autonomously calls tools, combines results into a plan, and calls `send_itinerary_summary`.
 - Each main-app step is stored in `agent_trace` and can be replayed through `GET /api/agent/trace/{sessionId}`.
 - By design, `agent_trace` covers local tools in the main app process; cross-process MCP tool execution is traced through the MCP server logs and outbox table.
 
-### 🎯 5-Intent Router
+### 5-Intent Router
 
 - Routes user requests into `CHAT`, `POLICY`, `TOOL`, `BOOKING`, or `HYBRID`.
 - Uses a DeepSeek few-shot classifier before selecting the relevant handler.
 - The eval harness reports `95.00%` intent accuracy.
 
-### 📚 Bilingual RAG
+### Bilingual RAG
 
 - Policy knowledge is stored in parallel English and Chinese documents for refund, change, and baggage rules.
 - Embeddings run locally with `all-MiniLM-L6-v2` through ONNX, so retrieval has no API cost.
@@ -144,7 +144,7 @@ Full design tradeoffs are in [docs/DESIGN.md](docs/DESIGN.md).
 ## Project Layout
 
 ```text
-src/main/java/com/loiane/springfly/
+src/main/java/com/auroradou/travelbridge/
 ├── SpringflyApplication.java       # main app entry
 ├── controller/                     # ChatController, GlobalExceptionHandler
 ├── intent/                         # IntentClassifier, IntentRouter

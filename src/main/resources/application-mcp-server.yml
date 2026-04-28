@@ -36,6 +36,6 @@ spring:
 
 logging:
   level:
-    com.loiane: INFO
+    com.auroradou: INFO
     org.springframework.ai.mcp: INFO
     io.modelcontextprotocol: INFO

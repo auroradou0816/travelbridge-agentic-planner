@@ -56,7 +56,7 @@ logging:
   pattern:
     console: "%d{HH:mm:ss.SSS} [%thread] %-5level [intent=%X{intent:-N/A}] %logger{36} - %msg%n"
   level:
-    com.loiane: INFO
+    com.auroradou: INFO
     org.springframework.ai: ERROR
     org.springframework.jdbc.core: WARN
     org.springframework.ai.mcp: DEBUG
